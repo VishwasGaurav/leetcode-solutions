@@ -1,42 +1,32 @@
 
 class Solution {
     public String longestPalindrome(String s) {
-
-        String ans = "";
+        int start = 0;
+        int end = 0;
 
         for (int i = 0; i < s.length(); i++) {
+            int len1 = expand(s, i, i);
+            int len2 = expand(s, i, i + 1);
 
-            int left = i;
-            int right = i;
+            int len = Math.max(len1, len2);
 
-            while (left >= 0 && right < s.length() &&
-                   s.charAt(left) == s.charAt(right)) {
-                left--;
-                right++;
-            }
-
-            String temp = s.substring(left + 1, right);
-
-            if (temp.length() > ans.length()) {
-                ans = temp;
-            }
-
-            left = i;
-            right = i + 1;
-
-            while (left >= 0 && right < s.length() &&
-                   s.charAt(left) == s.charAt(right)) {
-                left--;
-                right++;
-            }
-
-            temp = s.substring(left + 1, right);
-
-            if (temp.length() > ans.length()) {
-                ans = temp;
+            if (len > end - start + 1) {
+                start = i - (len - 1) / 2;
+                end = i + len / 2;
             }
         }
 
-        return ans;
+        return s.substring(start, end + 1);
+    }
+
+    private int expand(String s, int left, int right) {
+        while (left >= 0 &&
+               right < s.length() &&
+               s.charAt(left) == s.charAt(right)) {
+            left--;
+            right++;
+        }
+
+        return right - left - 1;
     }
 }
